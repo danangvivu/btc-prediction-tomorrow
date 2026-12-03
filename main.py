@@ -43,6 +43,13 @@ ENTRY_TEXT = (
 
 
 def main():
+    # The gate (RULES.txt): /output/entry.txt must be UTF-8 text of 1 to 280
+    # characters, not only white space. Refuse to write an entry that
+    # cannot pass it, instead of submitting a silently invalid one.
+    if not 1 <= len(ENTRY_TEXT) <= 280 or not ENTRY_TEXT.strip():
+        raise ValueError(
+            f"entry is {len(ENTRY_TEXT)} chars, outside the 1-280 gate"
+        )
     out_dir = Path(OUTPUT_DIR)
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "entry.txt").write_text(ENTRY_TEXT, encoding="utf-8")
